@@ -1,4 +1,4 @@
-# SIMPLE EXPRESS DOCMENTATION
+# SIMPLE EXPRESS 
 A simple , clean , minimalist web framework for Node.js.
 
 ![Image](https://iili.io/L2A71a.png)
@@ -160,15 +160,17 @@ app.error(404, (req, res) => {
 # Advanced Topics 
 
 - Response & Request Methods + Properties 
+- Request Body
 - Middlewares ( Intercepts the req and provides checks by the developer)
 - Rendering Templates ( EJS ) 
 - File uploads ( Busboy ) 
 - API Building ( Returning JSON )
 
 ## Simple Express Response & Request Object 
+## Request Body
 ## Middlewares 
 ## Rendering Templates  
 ## File uploads
-## API Building 
+## API Building
 
 
