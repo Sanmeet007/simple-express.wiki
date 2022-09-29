@@ -231,14 +231,21 @@ app.error(404, (req, res, error) => {
 
 ### Methods :
 
-use
-error
-get
-post
-route
-setViewsDir
-setStatic
-listen
+### Set Satic Method
+
+### Set Views Directory Method
+
+### Get Method
+
+### Post Method
+
+### Route Method
+
+### Error Method
+
+### Use Method
+
+### Listen Method
 
 ## Simple Express Response & Request Object
 
