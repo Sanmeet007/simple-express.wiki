@@ -231,21 +231,123 @@ app.error(404, (req, res, error) => {
 
 ### Methods
 
-### Set Satic Method
+#### Set Satic Method
 
-### Set Views Directory Method
+Sets the public or static dir path from which all the static files will be served
 
-### Get Method
+Syntax :
 
-### Post Method
+```ts
+app.setStatic(staticDirPath: string): void
+```
 
-### Route Method
+where
 
-### Error Method
+- `staticDirPath` : It is path of the diretory from where the static files will be served.
 
-### Use Method
+Example for serving files from `public` folder :
 
-### Listen Method
+```js
+app.setStatic("public");
+```
+
+#### Set Views Directory Method
+
+Sets the view dir path from which ejs renders the views.
+
+Syntax :
+
+```ts
+setViewsDir(dirPath: string): void
+```
+
+Example :
+
+```js
+app.setViewsDir("views");
+```
+
+> By default the views directory is set to `views`.
+
+#### Get Method
+
+#### Post Method
+
+#### Route Method
+
+#### Error Method
+
+Listens for a particular status error code and fires a callback which has access to the error. This method is used to override and handle the default behaviour of errors produced by the server or thrown by the user depending on the status code.
+
+Syntax
+
+```ts
+error(errorCode: any, func: ErrorHandler): void
+```
+
+Example :
+
+```js
+app.error(500, (req, res, error) => {
+  return res.end("An error occured");
+});
+```
+
+> When 500 error code is handled then the logger will not longer log error to the console. You need to manually log the error.
+
+#### Use Method
+
+This is a middleware focused method which can be used for fetching data from database and adding to response object .
+
+Syntax :
+
+```ts
+app.use(func: express.RequestHandler): void
+```
+
+Example :
+Here the `app.use` acts as middleware to intercept request and end reponse based on Authentication.
+
+```js
+app.use(async (req, res, next) => {
+   const isAdmin = await Authenticate(req.body.user);
+   if(!isAdmin){
+    return res.error(403);
+    }else{
+      return next();
+    }
+});
+
+app.get("/admin" , ...)
+```
+
+#### Listen Method
+
+Listen for connection and is responsible to starting or running the server.
+
+Syntax :
+
+```ts
+app.listen(port?: number, host?: string, cb?: null): Server<typeof IncomingMessage, typeof ServerResponse>
+```
+
+where
+
+- `port` : The port on which the server should run
+
+- `host` : The hostaddr on which the server should listen to.
+
+- `callBack` : The function which is fired after successfull run of server
+
+Example :
+
+```js
+app.listen(2000, "192.0.0.0", () => {
+  console.log("Server is running at port 2000");
+});
+```
+
+> There is `app.uploaderOptions()` method which is explained in detail in file uploads section
 
 ## Simple Express Response & Request Object
 
@@ -517,7 +619,6 @@ Syntax :
 
 ```ts
 res.send(contents: string, statusCode?: number, headers?: any)
-
 ```
 
 Example :
