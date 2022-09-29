@@ -220,7 +220,7 @@ app.error(404, (req, res, error) => {
 
 ## Simple Express sever object
 
-### Properties :
+### Properties
 
 - `urls` : Returns all possible routes.
 - `viewsDir` : Returns the viewsDir , which EJS templating engine looks files to render.
@@ -229,7 +229,7 @@ app.error(404, (req, res, error) => {
 - `host` : Returns the current host of server .
 - `port` : Returns the port on which the server is running
 
-### Methods :
+### Methods
 
 ### Set Satic Method
 
@@ -253,7 +253,7 @@ app.error(404, (req, res, error) => {
 
 Inherits the `http.IncomingMessage` i.e has all the methods & properties as the parent class.
 
-#### Request Body `req.body` :
+#### Request Body `req.body`
 
 The req.body object allows you to access data in a string or JSON object from the client side. Contains key-value pairs of data submitted in the request body. By default, it is undefined and is populated when body is parsed by the body parser inbuilt into simple-express.
 
@@ -302,7 +302,7 @@ app.post("/", (req, res) => {
     - text/plain
     - multipart/form-data
 
-#### Request Params `req.params` :
+#### Request Params `req.params`
 
 The req.params property is an object containing properties mapped to the named route “parameters”. For example, if you have the route /student/:id, then the “id” property is available as req.params.id. This object defaults to `{}`.
 
@@ -322,7 +322,7 @@ app.get("/:id", (req, res) => {
 });
 ```
 
-#### Request Query `req.query` :
+#### Request Query `req.query`
 
 The req.query property is an object containing the property for each query string parameter in the route.
 
@@ -346,7 +346,7 @@ app.get("/", (req, res) => {
 });
 ```
 
-#### Request files `req.files` :
+#### Request files `req.files`
 
 The req.files property is an object containing the file-field as the key and values as the files to be uploaded in an array .
 
@@ -674,7 +674,7 @@ When you upload a file, the file will be accessible from `req.files`. The simple
 
 The `req.files[field]` object will contain the following methods & properties :
 
-### Properties :
+### Properties
 
 - `info.filename` : The file name of your file.
 
@@ -692,7 +692,7 @@ The `req.files[field]` object will contain the following methods & properties :
 
 ### Methods
 
-#### Upload method `upload()` :
+#### Upload method `upload()`
 
 This method is called on the file object returned by the `req.files["field"]` on each element by the user to start uploading. You can optionally change the upload folder and filename .
 
@@ -713,7 +713,7 @@ app.post("/uploader", (req, res) => {
 
 > The upload method can throw error if there's any error while uploading the file. To prevent this nature you can put it in try-catch block
 
-#### Size method `size()` :
+#### Size method `size()`
 
 It returns the size of the file.
 
