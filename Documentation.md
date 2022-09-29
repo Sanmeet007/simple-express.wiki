@@ -269,11 +269,88 @@ app.setViewsDir("views");
 
 > By default the views directory is set to `views`.
 
-#### Get Method
+#### Get & Post Method
 
-#### Post Method
+The `app.get` or `app.post` methods are used to accept request with request method GET or POST respectively. Both actively listen for request on a particular route. The get method
+handles Incoming GET request and the post method handles incoming POST request.
+
+Syntax :
+
+```ts
+app.get(url: string, func: RequestHandler, next?: NextHandler)
+app.post(url: string, func: RequestHandler, next?: NextHandler)
+```
+
+where
+
+- `url` : It is prefix for the route which is matched against the `req.url`
+- `func` : It is the request handler function which returns a valid Http response or can process something and then pass control to the next handler which needs to end the response now.
+- `next` : By default it is null. It is a function which is called from the request handler function since the request handler now wants to act as middleware and process the request. Now it needs to end the response or else there will be error.
+
+Example without next handler :
+
+app.get("/", (req, res) => {
+return res.send("Hello world"); // Ends the response
+});
+
+Example with next handler :
+
+Here let us assume theres an async function which checks if the user is admin or not by looking at id passed as parameter in database.
+
+```js
+const AdminVerify = () =>
+  new Promise((res, rej) => {
+    // Emulating database fetching time and return true
+    setTimeout(() => res(true), 5000);
+  });
+
+const middleware = async (req, res, next) => {
+  if (req.body && req.body.id) {
+    const isAdmin = await AdminVerify(req.body.id); // Hypothetical
+    req.isAdmin = isAdmin;
+    return next();
+  } else {
+    return res.error(401, Error("Invalid credentials"));
+  }
+};
+
+app.post("/", middleware, (req, res) => {
+  if (req.isAdmin) return res.send("You are admin");
+  return res.error(403, Error("User is not an admin"));
+});
+```
+
+> The simple express fully supports async code so please handle async code carefully or else your browser might wait for too long time if response is not ended before timeout.
 
 #### Route Method
+
+It is similar to the get & post but theres an addtional argument method which is actually used to match the method like put , delete or even get or post.
+
+Syntax :
+
+```ts
+app.route(url: string, method: string, func: RequestHandler, next?: NextHandler)
+```
+
+where
+
+- `method` : Valid Http request method.
+
+Other arguments are same as get and post.
+
+Example :
+
+```js
+app.route("/", "PUT", (req, res) => {
+  return res.json({
+    success: true,
+  });
+});
+```
+
+> Works exatcly as app.get or app.post methods.
+
+    In PUT method the file uploader won't work you need to send files via post request
 
 #### Error Method
 
